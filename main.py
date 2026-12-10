@@ -68,9 +68,7 @@ def train_model(model, X, y, epochs=10):
     return model
 
 
-# -----------------------------
-# Future forecast (🔥 FIXED)
-# -----------------------------
+
 def future_forecast(model, data, scaler, days=30):
     model.eval()
 
@@ -85,7 +83,7 @@ def future_forecast(model, data, scaler, days=30):
 
         preds.append(pred.item())
 
-        # ✅ ONLY THIS reshape (NO unsqueeze chains)
+        # ONLY THIS reshape (NO unsqueeze chains)
         pred_reshaped = pred.view(1, 1, 1)
 
         # concat → still (1, 60, 1)
